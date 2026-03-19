@@ -1,98 +1,151 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { StyleSheet, Text, View, Image, ScrollView, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function ProfileScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.container}>
+      {/* ScrollView permite rolar a tela se o conteúdo for grande */}
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        
+        {/* 1. Foto de Perfil (Topo) */}
+        <View style={styles.imageContainer}>
+          <Image 
+            source={require('C:/Users/Ananda/Desktop/MeuPerfil/assets/perfil.jpg')}
+            style={styles.profileImage} 
+          />
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* 2. "Div" (View) de Dados Pontuais */}
+        <View style={styles.dataContainer}>
+          <Text style={styles.nameHeader}>Ananda Mazine</Text>
+          
+          <View style={styles.dataItem}>
+            <Text style={styles.dataLabel}>Idade:</Text>
+            <Text style={styles.dataValue}>29 anos</Text>
+          </View>
+          
+          <View style={styles.dataItem}>
+            <Text style={styles.dataLabel}>Cidade:</Text>
+            <Text style={styles.dataValue}>Miracatu/SP</Text>
+          </View>
+          
+          <View style={styles.dataItem}>
+            <Text style={styles.dataLabel}>Curso:</Text>
+            <Text style={styles.dataValue}>Desenvolvimento de Software e Multiplataforma</Text>
+          </View>
+
+          <View style={styles.dataItem}>
+            <Text style={styles.dataLabel}>Faculdade:</Text>
+            <Text style={styles.dataValue}>FATEC Registro</Text>
+          </View>
+        </View>
+
+        {/* 3. "Div" (View) de Informações de Texto (Bio) */}
+        <View style={styles.bioContainer}>
+          <Text style={styles.bioTitle}>FORMAÇÃO PROFISSIONAL</Text>
+          <Text style={styles.bioText}>
+            Cursando o quarto semestre de Desenvolvimento de Software e Multiplataforma pela FATEC. Já sou formada em Turismo pela Universidade Estadual Paulista - UNESP, possuo três anos de experiência na indústria hoteleira. Durante meu Intercâmbio Cultural nos Estados Unidos, atuei como Assistente Pessoal e Especialista em Cuidados Infantis (Au Pair), adquirindo habilidades como gerenciamento de tempo, multitarefa e resolução de problemas. Atualmente, estou me aventurando em novos conhecimentos na área de Tecnologia.
+          </Text>
+        </View>
+
+        <View style={styles.bioContainer}>
+          <Text style={styles.bioTitle}>HOBBIES E INTERESSES</Text>
+          <Text style={styles.bioText}>
+            Sou apaixonada por viajar e criar novas experiências. Além disso, sou do time que ama um bom café, ler um livro e se aventurar em quebra-cabeças ou palavras cruzadas. Adoro um desafio de jogos de tabuleiro e me emociono com um filme de drama. Para manter o corpo em movimento, alterno entre a musculação, o pilates e, agora, estou descobrindo o prazer de correr. Tenho um pezinho nas artes: já toquei muito violão e adoro estudar teoria musical. Se o plano envolver teatro, exposições culturais ou apenas sair com os amigos para bater papo, eu sempre estou dentro!
+          </Text>
+        </View>
+
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F2ED',
+  },
+  scrollContent: {
     alignItems: 'center',
-    gap: 8,
+    paddingBottom: 40,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  imageContainer: {
+    marginTop: 20,
+    marginBottom: 20,
+    shadowColor: '#4A5D4E',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+    elevation: 10,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  profileImage: {
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    borderWidth: 5,
+    borderColor: '#E8E2D8',
+
+  },
+  dataContainer: {
+    backgroundColor: '#FCFAFA',
+    width: '90%',
+    borderRadius: 24,
+    padding: 25,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#E8E2D8',
+  },
+  nameHeader: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#A0522D',
+    textAlign: 'center',
+    marginBottom: 15,
+  },
+  dataItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F0EBE3',
+  },
+  dataLabel: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#A0522D',
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  dataValue: {
+    fontSize: 16,
+    color: '#4E4B48',
+    fontWeight: '500',
+    textAlign: 'auto',
+  },
+  bioContainer: {
+    backgroundColor: '#FCFAFA',
+    width: '90%',
+    borderRadius: 24,
+    padding: 25,
+    borderLeftWidth: 4,
+    borderLeftColor: '#A0522D',
+    marginBottom: 15,
+  },
+  bioTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#A0522D',
+    marginBottom: 15,
+  },
+  bioText: {
+    fontSize: 16,
+    color: '#4E4B48',
+    lineHeight: 26,
+    textAlign: 'justify',
+  },
+  highlightText: {
+    color: '#A0522D',
+    fontWeight: 'bold',
   },
 });
