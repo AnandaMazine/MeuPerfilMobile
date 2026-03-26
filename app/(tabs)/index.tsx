@@ -1,61 +1,157 @@
-import React from 'react';
-import { StyleSheet, Text, View, Image, ScrollView, StatusBar } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from "react";
+import {
+  Image,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function ProfileScreen() {
+export default function GitHubProfileScreen() {
   return (
     <SafeAreaView style={styles.container}>
-      {/* ScrollView permite rolar a tela se o conteúdo for grande */}
+      <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        
-        {/* 1. Foto de Perfil (Topo) */}
-        <View style={styles.imageContainer}>
-          <Image 
-            source={require('C:/Users/Ananda/Desktop/MeuPerfil/assets/perfil.jpg')}
-            style={styles.profileImage} 
+        {/* === BLOCO 1: CABEÇALHO (Foto e Nomes) === */}
+        <View style={styles.headerContainer}>
+          <Image
+            source={require("../../assets/images/perfil.jpg")}
+            style={styles.profileImage}
           />
+          <Text style={styles.fullName}>Ananda Mazine</Text>
+          <Text style={styles.username}>@anandamazine</Text>
         </View>
 
-        {/* 2. "Div" (View) de Dados Pontuais */}
-        <View style={styles.dataContainer}>
-          <Text style={styles.nameHeader}>Ananda Mazine</Text>
-          
-          <View style={styles.dataItem}>
-            <Text style={styles.dataLabel}>Idade:</Text>
-            <Text style={styles.dataValue}>29 anos</Text>
+        <View style={styles.statsContainer}>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>16</Text>
+            <Text style={styles.statLabel}>repositories</Text>
           </View>
-          
-          <View style={styles.dataItem}>
-            <Text style={styles.dataLabel}>Cidade:</Text>
-            <Text style={styles.dataValue}>Miracatu/SP</Text>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>10</Text>
+            <Text style={styles.statLabel}>followers</Text>
           </View>
-          
-          <View style={styles.dataItem}>
-            <Text style={styles.dataLabel}>Curso:</Text>
-            <Text style={styles.dataValue}>Desenvolvimento de Software e Multiplataforma</Text>
-          </View>
-
-          <View style={styles.dataItem}>
-            <Text style={styles.dataLabel}>Faculdade:</Text>
-            <Text style={styles.dataValue}>FATEC Registro</Text>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>05</Text>
+            <Text style={styles.statLabel}>following</Text>
           </View>
         </View>
 
-        {/* 3. "Div" (View) de Informações de Texto (Bio) */}
-        <View style={styles.bioContainer}>
-          <Text style={styles.bioTitle}>FORMAÇÃO PROFISSIONAL</Text>
-          <Text style={styles.bioText}>
-            Cursando o quarto semestre de Desenvolvimento de Software e Multiplataforma pela FATEC. Já sou formada em Turismo pela Universidade Estadual Paulista - UNESP, possuo três anos de experiência na indústria hoteleira. Durante meu Intercâmbio Cultural nos Estados Unidos, atuei como Assistente Pessoal e Especialista em Cuidados Infantis (Au Pair), adquirindo habilidades como gerenciamento de tempo, multitarefa e resolução de problemas. Atualmente, estou me aventurando em novos conhecimentos na área de Tecnologia.
+        <View style={styles.bioSection}>
+          <Text style={styles.bioTitle}>Sobre mim</Text>
+        </View>
+
+        <View style={styles.infoSection}>
+          <View style={styles.infoItem}>
+            <Text style={styles.infoText}>👩🏻‍💻 29 anos de idade</Text>
+          </View>
+
+          <View style={styles.infoItem}>
+            <Text style={styles.infoText}>📍 Miracatu - SP</Text>
+          </View>
+
+          <View style={styles.infoItem}>
+            <Text style={styles.infoText}>
+              🌎 Formada em Turismo pela UNESP
+            </Text>
+          </View>
+
+          <View style={styles.infoItem}>
+            <Text style={styles.infoText}>
+              💻 4º sem. Desenvolvimento de Software e Multiplataforma pela FATEC
+              Registro
+            </Text>
+          </View>
+
+          <View style={styles.infoItem}>
+            <Text style={styles.infoText}>
+              🚀 Buscando oportunidades para aplicar meus conhecimentos e
+              evoluir na área
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.divider} />
+
+        <View style={styles.bioSection}>
+          <Text style={styles.bioTitle}>Tecnologias e Ferramentas</Text>
+
+          <View style={styles.techBlock}>
+            <Text style={styles.boldText}>💻 Linguagens</Text>
+            <Text style={styles.techListText}>
+              Java • JavaScript • TypeScript • Python • PHP • HTML
+            </Text>
+          </View>
+
+          <View style={styles.techBlock}>
+            <Text style={styles.boldText}>⚙️ Frameworks</Text>
+            <Text style={styles.techListText}>Spring Boot • Express</Text>
+          </View>
+
+          <View style={styles.techBlock}>
+            <Text style={styles.boldText}>🌐 Runtime / Ambiente</Text>
+            <Text style={styles.techListText}>Node.js</Text>
+          </View>
+
+          <View style={styles.techBlock}>
+            <Text style={styles.boldText}>🛠️ Ferramentas</Text>
+            <Text style={styles.techListText}>
+              Git & GitHub • Postman • JUnit • Nodemon
+            </Text>
+          </View>
+
+          <View style={styles.techBlock}>
+            <Text style={styles.boldText}>🗄️ Banco de Dados</Text>
+            <Text style={styles.techListText}>SQL • NoSQL</Text>
+          </View>
+        </View>
+
+        <View style={styles.divider} />
+        <View style={styles.bioSection}>
+          <Text style={styles.bioTitle}>Contato</Text>
+        </View>
+
+        <View style={styles.infoItem}>
+          <Text style={styles.infoText}>
+            • LinkedIn: https://www.linkedin.com/in/anandamazine/
           </Text>
         </View>
 
-        <View style={styles.bioContainer}>
-          <Text style={styles.bioTitle}>HOBBIES E INTERESSES</Text>
-          <Text style={styles.bioText}>
-            Sou apaixonada por viajar e criar novas experiências. Além disso, sou do time que ama um bom café, ler um livro e se aventurar em quebra-cabeças ou palavras cruzadas. Adoro um desafio de jogos de tabuleiro e me emociono com um filme de drama. Para manter o corpo em movimento, alterno entre a musculação, o pilates e, agora, estou descobrindo o prazer de correr. Tenho um pezinho nas artes: já toquei muito violão e adoro estudar teoria musical. Se o plano envolver teatro, exposições culturais ou apenas sair com os amigos para bater papo, eu sempre estou dentro!
+        <View style={styles.infoItem}>
+          <Text style={styles.infoText}>
+            • Email: anandacristine1@gmail.com
           </Text>
         </View>
 
+        <View style={styles.divider} />
+
+        <View style={styles.bioSection}>
+          <Text style={styles.bioTitle}>Pinned Repositories</Text>
+
+          {/* Card 1 */}
+          <View style={styles.repoCard}>
+            <Text style={styles.repoName}>memori</Text>
+            <View style={styles.repoFooter}>
+              <View
+                style={[styles.languageDot, { backgroundColor: "#f1e05a" }]}
+              />
+              <Text style={styles.repoLanguage}>JavaScript</Text>
+            </View>
+          </View>
+
+          {/* Card 2 */}
+          <View style={styles.repoCard}>
+            <Text style={styles.repoName}>MeuPerfilMobile</Text>
+            <View style={styles.repoFooter}>
+              <View
+                style={[styles.languageDot, { backgroundColor: "#4a4dff" }]}
+              />
+              <Text style={styles.repoLanguage}>TypeScript</Text>
+            </View>
+          </View>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -64,88 +160,148 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F2ED',
+    backgroundColor: "#FAF9F6",
   },
   scrollContent: {
-    alignItems: 'center',
     paddingBottom: 40,
+    paddingHorizontal: 16,
   },
-  imageContainer: {
+  headerContainer: {
+    alignItems: "center",
     marginTop: 20,
     marginBottom: 20,
-    shadowColor: '#4A5D4E',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    elevation: 10,
   },
   profileImage: {
-    width: 160,
-    height: 160,
-    borderRadius: 80,
-    borderWidth: 5,
-    borderColor: '#E8E2D8',
-
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    borderWidth: 4,
+    borderColor: "#E8E2D8",
   },
-  dataContainer: {
-    backgroundColor: '#FCFAFA',
-    width: '90%',
-    borderRadius: 24,
-    padding: 25,
-    marginBottom: 20,
+  fullName: {
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#24292E",
+    marginTop: 15,
+  },
+  username: {
+    fontSize: 18,
+    color: "#586069",
+    fontWeight: "300",
+    marginBottom: 10,
+  },
+  statusBadge: {
+    flexDirection: "row",
+    alignItems: "center",
     borderWidth: 1,
-    borderColor: '#E8E2D8',
+    borderColor: "#E1E4E8",
+    borderRadius: 15,
+    paddingVertical: 4,
+    paddingHorizontal: 5,
+    backgroundColor: "#FAFBFB",
   },
-  nameHeader: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#A0522D',
-    textAlign: 'center',
-    marginBottom: 15,
+  // Seção de Informações Pontuais
+  infoSection: {
+    width: "100%",
+    marginBottom: 20,
   },
-  dataItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#F0EBE3',
+  infoItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 8,
   },
-  dataLabel: {
+  infoText: {
     fontSize: 15,
-    fontWeight: '600',
-    color: '#A0522D',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
+    color: "#24292E",
+    marginLeft: 10,
   },
-  dataValue: {
-    fontSize: 16,
-    color: '#4E4B48',
-    fontWeight: '500',
-    textAlign: 'auto',
+  boldText: {
+    fontSize: 15,
+    color: "#24292E",
+    marginLeft: 10,
+    fontWeight: "bold",
   },
-  bioContainer: {
-    backgroundColor: '#FCFAFA',
-    width: '90%',
-    borderRadius: 24,
-    padding: 25,
-    borderLeftWidth: 4,
-    borderLeftColor: '#A0522D',
+  techBlock: {
+    paddingVertical: 10,
+    flexDirection: "column",
+    alignItems: "flex-start",
+  },
+  techListText: {
+    fontSize: 15,
+    color: "#586069",
+    marginLeft: 10,
+    marginTop: 4,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: "#E1E4E8",
+    width: "100%",
+    marginVertical: 15,
+  },
+  bioSection: {
+    width: "100%",
+  },
+  bioTitleContainer: {
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 15,
   },
   bioTitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#A0522D',
-    marginBottom: 15,
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#24292E",
   },
   bioText: {
-    fontSize: 16,
-    color: '#4E4B48',
-    lineHeight: 26,
-    textAlign: 'justify',
+    fontSize: 15,
+    color: "#24292E",
+    lineHeight: 24,
+    textAlign: "justify",
   },
-  highlightText: {
-    color: '#A0522D',
-    fontWeight: 'bold',
+  statsContainer: {
+    flexDirection: "row",
+    marginTop: 10,
+    marginBottom: 20,
+  },
+  statItem: {
+    flexDirection: "row",
+    marginRight: 15,
+    alignItems: "center",
+  },
+  statNumber: {
+    fontWeight: "bold",
+    color: "#24292E",
+    fontSize: 14,
+  },
+  statLabel: {
+    color: "#586069",
+    marginLeft: 4,
+    fontSize: 14,
+  },
+  repoCard: {
+    borderWidth: 1,
+    borderColor: "#E1E4E8",
+    borderRadius: 6,
+    padding: 16,
+    marginTop: 12,
+    backgroundColor: "#FFFFFF",
+  },
+  repoName: {
+    color: "#0366d6",
+    fontWeight: "bold",
+    fontSize: 14,
+  },
+  repoFooter: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  languageDot: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    marginRight: 5,
+  },
+  repoLanguage: {
+    color: "#586069",
+    fontSize: 12,
   },
 });
